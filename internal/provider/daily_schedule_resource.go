@@ -12,7 +12,6 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
-	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/booldefault"
@@ -34,9 +33,8 @@ const (
 var timeOfDayRegex = regexp.MustCompile(`^([01]?[0-9]|2[0-3]):[0-5][0-9]$`)
 
 var (
-	_ resource.Resource                = (*dailyScheduleResource)(nil)
-	_ resource.ResourceWithConfigure   = (*dailyScheduleResource)(nil)
-	_ resource.ResourceWithImportState = (*dailyScheduleResource)(nil)
+	_ resource.Resource              = (*dailyScheduleResource)(nil)
+	_ resource.ResourceWithConfigure = (*dailyScheduleResource)(nil)
 )
 
 var scheduledObjectType = types.ObjectType{
@@ -348,11 +346,6 @@ func (r *dailyScheduleResource) Delete(ctx context.Context, req resource.DeleteR
 			return
 		}
 	}
-}
-
-func (r *dailyScheduleResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
-	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("channel_id"), req.ID)...)
-	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("id"), req.ID)...)
 }
 
 func (r *dailyScheduleResource) scheduleDesired(
