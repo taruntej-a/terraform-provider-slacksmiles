@@ -101,7 +101,14 @@ func (s *Slack) DeleteScheduledMessage(ctx context.Context, channelID, scheduled
 		ScheduledMessageID: scheduledID,
 	})
 	if err != nil {
-		if err.Error() == "invalid_scheduled_message_id" {
+		// A scheduled message that has already been sent (or is within the
+		// short window before delivery) can no longer be cancelled. Slack
+		// reports this as either "invalid_scheduled_message_id" or
+		// "invalid_arguments". In both cases the desired end state (the
+		// message is no longer queued by us) already holds, so treat it as a
+		// successful no-op instead of failing the apply/destroy.
+		switch err.Error() {
+		case "invalid_scheduled_message_id", "invalid_arguments":
 			return nil
 		}
 		return fmt.Errorf("deleting scheduled message %s: %w", scheduledID, err)
