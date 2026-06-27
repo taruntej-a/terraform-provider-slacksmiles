@@ -1,5 +1,4 @@
 package main
-package main
 
 import (
 	"context"
@@ -10,7 +9,6 @@ import (
 	"github.com/tarunteja/terraform-provider-slacksmiles/internal/provider"
 )
 
-// version is set at build time via -ldflags.
 var version = "dev"
 
 func main() {
@@ -19,8 +17,6 @@ func main() {
 	flag.Parse()
 
 	opts := providerserver.ServeOpts{
-		// This address must match the source address used in Terraform
-		// configurations and in any dev_overrides block.
 		Address: "registry.terraform.io/tarunteja/slacksmiles",
 		Debug:   debug,
 	}
