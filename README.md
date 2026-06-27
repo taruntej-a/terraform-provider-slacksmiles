@@ -1,5 +1,10 @@
 # terraform-provider-slacksmiles
 
+> [!WARNING]
+> This provider is **not yet available on Terraform Registry**.
+> For now, use it **locally** with Terraform dev overrides.
+> Registry publishing is in progress and will be available soon.
+
 A Terraform provider that schedules daily jokes and/or memes into a Slack channel using Slack's [scheduled messages](https://api.slack.com/messaging/scheduling). Define your fun-delivery schedule as code, `terraform apply`, and let the queue fill itself for up to 120 days in advance.
 
 ## Features
@@ -29,6 +34,11 @@ Create a Slack app with a bot token that has at least:
 The bot must be a **member** of the target channel. Public channels can be auto-joined; private channels must be invited manually (`/invite @yourbot`).
 
 ## Provider configuration
+
+### Current status
+
+- Registry install is not ready yet.
+- Use the local provider workflow in [Testing against Slack with dev overrides](#testing-against-slack-with-dev-overrides).
 
 ```hcl
 terraform {
