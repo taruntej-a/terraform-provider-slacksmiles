@@ -266,7 +266,6 @@ func (r *dailyScheduleResource) Read(ctx context.Context, req resource.ReadReque
 		return
 	}
 
-	// Keep only entries that are still pending in Slack (drop delivered ones).
 	kept := make([]scheduledEntry, 0, len(prior))
 	for _, e := range prior {
 		if _, ok := pending[e.ScheduledID.ValueString()]; ok {
@@ -352,13 +351,10 @@ func (r *dailyScheduleResource) Delete(ctx context.Context, req resource.DeleteR
 }
 
 func (r *dailyScheduleResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
-	// Import by channel ID; the next read/apply reconciles the queue.
 	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("channel_id"), req.ID)...)
 	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("id"), req.ID)...)
 }
 
-// scheduleDesired schedules content for each desired time that is not already
-// present in `existing`, reusing existing scheduled messages where possible.
 func (r *dailyScheduleResource) scheduleDesired(
 	ctx context.Context,
 	plan dailyScheduleModel,
