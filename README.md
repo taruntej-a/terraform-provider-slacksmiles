@@ -92,12 +92,6 @@ resource "slacksmiles_daily_schedule" "demo" {
 
 Slack only allows scheduling 120 days out. Re-run `terraform apply` periodically (or bump `start_date`) to top up the queue as days roll by. Already-scheduled days are detected and left untouched.
 
-### Import
-
-```bash
-terraform import slacksmiles_daily_schedule.demo C0XXXXXXX
-```
-
 ## Data source: `slacksmiles_channel`
 
 Resolve a channel ID from its name so you don't have to hardcode it:
