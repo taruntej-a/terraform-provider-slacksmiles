@@ -17,7 +17,7 @@ resource "slacksmiles_daily_schedule" "demo" {
   channel_id   = var.channel_id
   days         = 2
   content_type = "meme"
-  time_of_day  = "17:52"
+  time_of_day  = "18:30"
   timezone     = "Asia/Kolkata"
 }
 
