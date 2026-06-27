@@ -1,7 +1,7 @@
 terraform {
   required_providers {
     slacksmiles = {
-      source = "tarunteja/slacksmiles"
+      source = "taruntej-a/slacksmiles"
     }
   }
 }

@@ -34,7 +34,7 @@ The bot must be a **member** of the target channel. Public channels can be auto-
 terraform {
   required_providers {
     slacksmiles = {
-      source = "tarunteja/slacksmiles"
+        source = "taruntej-a/slacksmiles"
     }
   }
 }
@@ -130,7 +130,7 @@ Point Terraform at your local binary so you can `apply` without publishing. Add 
 ```hcl
 provider_installation {
   dev_overrides {
-    "registry.terraform.io/tarunteja/slacksmiles" = "/path/to/SlackSmiles"
+      "registry.terraform.io/taruntej-a/slacksmiles" = "/path/to/SlackSmiles"
   }
   direct {}
 }

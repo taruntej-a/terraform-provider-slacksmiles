@@ -4,7 +4,7 @@ OS_ARCH=$(shell go env GOOS)_$(shell go env GOARCH)
 
 # Local plugin path used by Terraform CLI dev_overrides / local installs.
 HOSTNAME=registry.terraform.io
-NAMESPACE=tarunteja
+NAMESPACE=taruntej-a
 NAME=slacksmiles
 PLUGIN_DIR=~/.terraform.d/plugins/$(HOSTNAME)/$(NAMESPACE)/$(NAME)/$(VERSION)/$(OS_ARCH)
 

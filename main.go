@@ -17,7 +17,7 @@ func main() {
 	flag.Parse()
 
 	opts := providerserver.ServeOpts{
-		Address: "registry.terraform.io/tarunteja/slacksmiles",
+		Address: "registry.terraform.io/taruntej-a/slacksmiles",
 		Debug:   debug,
 	}
 
